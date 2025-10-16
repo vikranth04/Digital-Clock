@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digital Clock</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="Simple digital clock with date.">
+</head>
+<body>
+
+  <main class="clock">
+    <div id="heading" class="main_heading"><h1>Digital clock</h1></div>
+    <div class="time">
+      <span id="hours">00</span>:<span id="minutes">00</span>:<span id="seconds">00</span></div>
+
+    <div class="day">
+      <span id="days">15</span>
+      <span id="month">10</span>
+      <span id="year">2025</span>
+    </div>
+    
+  </main>
+
+  <script>
+    const time=document.getElementById("hours");
+    const ampm=document.getElementById("ampm");
+    const minutes=document.getElementById("minutes");
+    const seconds=document.getElementById("seconds");
+    const day=document.getElementById("days");
+    const date=document.getElementById("date");
+    const month=document.getElementById("month");
+    const year=document.getElementById("year");
+    const changetime=document.getElementById("changeButton");
+    setInterval(()=>{
+    let currentTime= new Date();
+    time.innerHTML=(currentTime.getHours()<10?"0":"")+currentTime.getHours();
+    minutes.innerHTML=(currentTime.getMinutes()<10?"0":"")+currentTime.getMinutes();
+    seconds.innerHTML=(currentTime.getSeconds()<10?"0":"")+currentTime.getSeconds();
+    month.innerHTML=currentTime.getMonth();
+    year.innerHTML=(currentTime.getFullYear()<10?"0":"")+currentTime.getFullYear();
+    day.innerHTML=(currentTime.getDate()<10?"0":"")+currentTime.getDate();
+},1000);
+</script>
+</body>
+</html>
+
